@@ -17,6 +17,15 @@ const GALLERY_CATEGORIES = [
 ];
 const MAX_PER_CATEGORY = 30; // 1カテゴリあたりの最大枚数（増えたらここを上げる）
 
+// 画像タップ時のポップアップに出すタイトルと情報。
+// 画像を増やしたら、ここに1行ずつ足していく（無くても画像だけは表示される）。
+// info は \n で改行できる（2行くらいがおすすめ）。
+const GALLERY_INFO = {
+    // 'school1':   { title: 'タイトル', info: '情報1行目\n情報2行目' },
+    // 'nemuheim1': { title: 'タイトル', info: '情報1行目\n情報2行目' },
+    // 'client1':   { title: 'タイトル', info: '情報1行目\n情報2行目' },
+};
+
 window.addEventListener('DOMContentLoaded', () => {
     buildGallery();
     setupFilter();
@@ -27,8 +36,10 @@ async function buildGallery() {
     const grid = document.getElementById('gallery-grid');
     if (!grid) return;
 
-    for (const cat of GALLERY_CATEGORIES) {
-        const found = await probeCategory(cat);
+    // 3カテゴリを並行して探し、結果が揃ってからカテゴリ順に並べる（表示が速くなる）
+    const results = await Promise.all(GALLERY_CATEGORIES.map(cat => probeCategory(cat)));
+    GALLERY_CATEGORIES.forEach((cat, idx) => {
+        const found = results[idx];
         if (found.length === 0) {
             grid.appendChild(makeItem(cat, 'images/under-construction.png', `${cat.alt}（準備中）`));
         } else {
@@ -36,7 +47,7 @@ async function buildGallery() {
                 grid.appendChild(makeItem(cat, `images/${cat.prefix}${num}.png`, `${cat.alt} ${num}`));
             });
         }
-    }
+    });
 }
 
 // prefix1.png 〜 prefixMAX.png のうち、実在する番号を返す
@@ -60,7 +71,10 @@ function makeItem(cat, src, alt) {
     const img = document.createElement('img');
     img.src = src;
     img.alt = alt;
-    img.onclick = () => openModal(img);
+    // ファイル名（school1 など）からタイトル・情報を引く
+    const base = src.split('/').pop().replace('.png', '');
+    const info = GALLERY_INFO[base] || null;
+    img.onclick = () => openModal(img, info);
     div.appendChild(img);
     return div;
 }
@@ -82,17 +96,41 @@ function setupFilter() {
     });
 }
 
-// モーダル（画像拡大）の処理
-function openModal(imgElement) {
+// モーダル（画像＋タイトル・情報のポップアップ）
+function openModal(imgElement, info) {
     const modal = document.createElement('div');
     modal.className = 'modal-overlay';
+
+    const box = document.createElement('div');
+    box.className = 'modal-box';
 
     const img = document.createElement('img');
     img.src = imgElement.src;
     img.alt = imgElement.alt || '';
     img.className = 'modal-img';
+    box.appendChild(img);
 
-    modal.appendChild(img);
-    modal.onclick = () => modal.remove(); // クリックで閉じる
+    // タイトル・情報が登録されている場合だけ、説明の枠を出す
+    if (info && (info.title || info.info)) {
+        const caption = document.createElement('div');
+        caption.className = 'modal-caption';
+        if (info.title) {
+            const title = document.createElement('p');
+            title.className = 'modal-title';
+            title.textContent = info.title;
+            caption.appendChild(title);
+        }
+        if (info.info) {
+            const text = document.createElement('p');
+            text.className = 'modal-info';
+            text.textContent = info.info;
+            caption.appendChild(text);
+        }
+        box.appendChild(caption);
+    }
+
+    modal.appendChild(box);
+    modal.onclick = () => modal.remove(); // 枠の外クリックで閉じる
+    box.onclick = e => e.stopPropagation(); // 枠の中のクリックでは閉じない
     document.body.appendChild(modal);
 }
