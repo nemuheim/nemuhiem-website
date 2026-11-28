@@ -14,9 +14,15 @@
     <main class="gallery-container">
         <h2>GALLERY</h2>
 
-        <div class="under-construction">
-            <img src="images/under-construction.png" alt="Coming Soon">
+        <div class="filter-buttons">
+            <button class="filter-btn" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="school">SCHOOL</button>
+            <button class="filter-btn" data-filter="nemuheim">nemuheim.</button>
+            <button class="filter-btn" data-filter="client">CLIENT</button>
         </div>
+
+        <!-- 画像は gallery.js が images フォルダから自動で読み込んで並べる（school1.png / nemuheim1.png / client1.png など） -->
+        <div class="gallery-grid" id="gallery-grid"></div>
     </main>
 
     <footer>
