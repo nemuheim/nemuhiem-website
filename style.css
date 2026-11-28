@@ -1,21 +1,40 @@
 /* ==================================================
-   全ページ共通設定
+   nemuheim. style.css
+   --------------------------------------------------
+   目次（ページごとにまとめてあるよ）
+   1. 全ページ共通
+   2. HOME（トップページ）
+   3. ABOUT / CONTACT
+   4. GALLERY
+   5. FORTUNE
+   6. ILLUSTRATION ORDER
+   7. LETTER CLUB
    ================================================== */
+
+
+/* ==================================================
+   1. 全ページ共通
+   対象: すべての HTML
+   ================================================== */
+html { scroll-behavior: smooth; }
+
 body {
-    background-color: #186A49; /* 統一されたグリーン */
+    background-color: #186A49; /* ブランドカラーの深い緑 */
     margin: 0;
     padding: 0;
     color: white;
     font-family: 'Futura', sans-serif;
-    display: flex;         
+    display: flex;
     flex-direction: column;
-    align-items: center;    
-    min-height: 100vh;      
+    align-items: center;
+    min-height: 100vh;
 }
 
+/* 縦方向の寄せ方（ページごとに body へ付ける） */
 .center-layout { justify-content: center; }
 .top-layout { justify-content: flex-start; }
 
+/* ロゴ */
 .logo-link {
     text-decoration: none;
     color: white;
@@ -27,6 +46,20 @@ body {
     font-weight: bold;
     font-size: 5vw;
     margin: 0;
+}
+
+/* フッター */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+footer .fa-brands {
+    font-size: 1.5rem;
+    color: white;
 }
 
 .copyright {
@@ -41,27 +74,32 @@ body {
     color: white;
 }
 
+/* Instagram アイコン（ABOUT / CONTACT 内で使用） */
 .fa-instagram {
-    color: white; 
-    font-size: 24px; 
+    color: white;
+    font-size: 24px;
     vertical-align: middle;
 }
 
-footer {
-    display: flex;
-    flex-direction: column; 
-    align-items: center;
-    gap: 10px;
-    padding: 20px 0;
+/* 共通ボタン（白枠のピル型） */
+.mail-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid white;
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
 }
+.mail-btn:hover { background: white; color: #186A49; }
 
-footer .fa-brands {
-    font-size: 1.5rem;      
-    color: white;           
-}
+hr { border: 0; border-top: 1px solid white; margin: 60px 0; }
+
 
 /* ==================================================
-   HOME（トップページ）用
+   2. HOME（トップページ）
+   対象: index.html
    ================================================== */
 .room-container {
     width: 90%;
@@ -72,7 +110,7 @@ footer .fa-brands {
 }
 
 .room-box {
-    position: relative; 
+    position: relative;
     width: 80vw;
     max-width: 600px;
     aspect-ratio: 1 / 1;
@@ -83,19 +121,31 @@ footer .fa-brands {
     background-position: center;
 }
 
+/* 部屋の背景に対する各アイテムの土台（絶対配置） */
 .item { position: absolute; display: block; }
 .item img { width: 100%; height: auto; display: block; }
 
-.gallery { top: 3%; left: 48%; width:45%}
-.contact { top: 25%; right: 2%;  width:28%}
-.about { top: 30%; left: 28%; width:44% }
-.onlineshop { bottom: 15%; left: 3%; width:25% }
-.fortune { bottom: 10%; right: 5%;  width:25%}
-.order { top: 3.5%; left: 2%;  width:42%}
+/* 部屋の中のアイテム配置 */
+.gallery { top: 3%; left: 48%; width: 45%; }
+.contact { top: 25%; right: 2%; width: 28%; }
+.about { top: 30%; left: 28%; width: 44%; }
+.onlineshop { bottom: 15%; left: 3%; width: 25%; }
+.fortune { bottom: 10%; right: 5%; width: 25%; }
+.order { top: 3.5%; left: 2%; width: 42%; }
+
 
 /* ==================================================
-   ABOUT / CONTACT / ORDER 共通画像ボックス
+   3. ABOUT / CONTACT
+   対象: about.html / contact.html
    ================================================== */
+.about-container {
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+/* プロフィール画像の白いボックス（CONTACT と共通） */
 .profile-box, .contact-box {
     width: 200px;
     height: 200px;
@@ -111,17 +161,19 @@ footer .fa-brands {
     object-fit: cover;
 }
 
-.about-container {
-    width: 80%;
-    max-width: 600px;
-    text-align: center;
-    padding-bottom: 50px;
-}
-
 .profile-text { text-align: left; margin-top: 30px; }
 
+/* 紹介文は文節の途中で折り返さない（スマホで変な位置で切れないように） */
+.profile-text p {
+    line-height: 1.9;
+    word-break: auto-phrase;
+    line-break: strict;
+}
+
+
 /* ==================================================
-   GALLERY / UNDER CONSTRUCTION
+   4. GALLERY
+   対象: gallery.html（gallery.js の openModal もここ）
    ================================================== */
 .gallery-container {
     display: flex;
@@ -130,6 +182,7 @@ footer .fa-brands {
     width: 100%;
 }
 
+/* Coming Soon 表示 */
 .under-construction {
     text-align: center;
     width: 100%;
@@ -145,10 +198,31 @@ footer .fa-brands {
     margin: 0 auto;
 }
 
-/* ギャラリーグリッド（将来用） */
+/* フィルターボタン */
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 20px;
+    color: white;
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.filter-btn:hover { background: white; color: #186A49; }
+
+/* 画像グリッド */
 .gallery-grid {
     display: grid;
-    grid-template-columns: 1fr; 
+    grid-template-columns: 1fr;
     gap: 15px;
     padding: 20px;
     width: 90%;
@@ -158,23 +232,38 @@ footer .fa-brands {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ==================================================
-   FORTUNE 用
-   ================================================== */
-#fortune-box {
-    width: 300px;
-    height: 300px;
-    margin: 0 auto;
-    overflow: hidden; 
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
     cursor: pointer;
 }
 
-#fortune-box img {
+/* 画像拡大モーダル（gallery.js の openModal が使用） */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain; 
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
 }
 
+.modal-img {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+
+/* ==================================================
+   5. FORTUNE
+   対象: fortune.html（fortune.js が出す案内文もここ）
+   ================================================== */
 .fortune-container {
     text-align: center;
     width: 100%;
@@ -183,11 +272,29 @@ footer .fa-brands {
     align-items: center;
 }
 
-/* ==================================================
-   ILLUSTRATION ORDER 専用
-   ================================================== */
-html { scroll-behavior: smooth; }
+/* 占いの表示エリア（タップ対象）。高さ固定＋はみ出し非表示 */
+#fortune-box {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    overflow: hidden;
+    cursor: pointer;
+}
 
+#fortune-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 結果表示後に箱の下へ出る投稿案内（fortune.js が追加） */
+.fortune-message { margin-top: 15px; }
+
+
+/* ==================================================
+   6. ILLUSTRATION ORDER
+   対象: order.html
+   ================================================== */
 .order-page-container {
     display: flex;
     flex-direction: column;
@@ -216,6 +323,7 @@ html { scroll-behavior: smooth; }
     margin-top: 2px;
 }
 
+/* 注意事項のボックス */
 .notice-box {
     border: 1px solid white;
     padding: 20px;
@@ -229,6 +337,8 @@ html { scroll-behavior: smooth; }
 }
 
 .notice-list { list-style: disc; padding-left: 20px; }
+
+/* 注文の流れ */
 .flow-container { width: 100%; max-width: 480px; margin: 40px auto; }
 .flow-step {
     border: 1px solid rgba(255, 255, 255, 0.5);
@@ -249,6 +359,7 @@ html { scroll-behavior: smooth; }
     justify-content: center;
 }
 
+/* サンプル画像の横スクロール本体（スクロールバーは隠す） */
 .sample-slider {
     display: flex;
     overflow-x: auto;
@@ -256,7 +367,7 @@ html { scroll-behavior: smooth; }
     width: 100%;
     padding: 10px 0;
     scroll-snap-type: x mandatory;
-    scrollbar-width: none; 
+    scrollbar-width: none;
 }
 .sample-slider::-webkit-scrollbar { display: none; }
 
@@ -269,6 +380,7 @@ html { scroll-behavior: smooth; }
     scroll-snap-align: center;
 }
 
+/* スライダー左右の丸ボタン */
 .nav-btn {
     background: rgba(255, 255, 255, 0.2);
     border: none;
@@ -288,7 +400,7 @@ html { scroll-behavior: smooth; }
 .prev { margin-right: 10px; }
 .next { margin-left: 10px; }
 
-/* MENUリスト */
+/* メニュー */
 .order-item { width: 100%; margin-bottom: 80px; }
 .order-item h4 { border-bottom: 1px solid white; padding-bottom: 10px; }
 .menu-list { list-style: none; padding: 0; text-align: left; }
@@ -302,17 +414,23 @@ html { scroll-behavior: smooth; }
 
 .price { font-size: 0.9rem; margin-bottom: 10px; }
 
-/* 共通ボタン */
-.mail-btn {
-    display: inline-block;
-    padding: 10px 20px;
-    border: 2px solid white;
-    border-radius: 20px;
-    color: white;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: 0.3s;
-}
-.mail-btn:hover { background: white; color: #186A49; }
 
-hr { border: 0; border-top: 1px solid white; margin: 60px 0; }
+/* ==================================================
+   7. LETTER CLUB
+   対象: letterclub.html
+   ================================================== */
+.letterclub-container {
+    width: 80%;
+    max-width: 600px;
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.letterclub-img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+}
